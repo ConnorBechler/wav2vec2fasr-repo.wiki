@@ -28,8 +28,12 @@ The above tokenization scheme has the following effects when implemented:
 
 | Input Text | Tokenized Text | Reverted Text|
 |-|-|-|
-| ju ʃʊd% watʃ θɪs | ju SUd waⓐ TIs| ju ʃʊd watʃ θɪs |
+| ju ʃʊd% watʃ θɪs | ju SUd wa① TIs| ju ʃʊd watʃ θɪs |
 
 In the above table, the first row removes all "%" characters from the input by replacing them with no character. Notably, if this row was not labeled "CLEAN", during reversion (when the tokenized text is reconverted back into its untokenized form), a "%" sign would be inserted between every character in the text, like so:  "%j%u% %ʃ%ʊ%d% %w%a%t%ʃ% %θ%ɪ%s%".
 
-The second row combines (with the "comb" operation) the characters "t" and "ʃ" together into one dummy character. The third row replaces ("repl") any remaining "ʃ" characters with "S" characters. The fourth through sixth rows replace "θ", "ʊ", and "ɪ" with "T", "U", and "I", respectively. Crucially, if the order of the second and third rows of the scheme were reversed, no "tʃ" tokens would be present in the tokenized text.
+The second row combines (with the "comb" operation) the characters "t" and "ʃ" together into one dummy character ("①"). The third row replaces ("repl") any remaining "ʃ" characters with "S" characters. The fourth through sixth rows replace "θ", "ʊ", and "ɪ" with "T", "U", and "I", respectively. Crucially, if the order of the second and third rows of the scheme were reversed, no "tʃ" tokens would be present in the tokenized text.
+
+## Under the Hood
+
+The combine ("comb") function uses dummy characters from Unicode decimal codes 9312 through 9912, which roughly correspond to the enclosed alphanumeric group, box drawing block, block elements group, geometric shapes group, and miscellaneous symbols group. "comb" starts from the beginning of the range, so the chance of overlap is very slim if you do not have enclosed alphanumeric characters in your text.
