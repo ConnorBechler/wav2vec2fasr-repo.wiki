@@ -30,18 +30,18 @@ The above tokenization scheme has the following effects when implemented:
 |-|-|-|
 | ju ʃʊd% watʃ θɪs | ju SUd wa① TIs| ju ʃʊd watʃ θɪs |
 
-In the above table, the first row removes all "%" characters from the input by replacing them with no character. Notably, if this row was not labeled "CLEAN", during reversion (when the tokenized text is reconverted back into its untokenized form), a "%" sign would be inserted between every character in the text, like so:  "%j%u% %ʃ%ʊ%d% %w%a%t%ʃ% %θ%ɪ%s%".
+The first row of the tokenization scheme removes all "%" characters from the input by replacing them with no character. Notably, if this row was not labeled "CLEAN", during reversion (when the tokenized text is reconverted back into its untokenized form), a "%" sign would be inserted between every character in the text, like so:  "%j%u% %ʃ%ʊ%d% %w%a%t%ʃ% %θ%ɪ%s%".
 
-The second row combines (with the "comb" operation) the characters "t" and "ʃ" together into one dummy character ("①"). The third row replaces ("repl") any remaining "ʃ" characters with "S" characters. The fourth through sixth rows replace "θ", "ʊ", and "ɪ" with "T", "U", and "I", respectively. Crucially, if the order of the second and third rows of the scheme were reversed, the combined "tʃ" token represented by the dummy character "①" would not be present in the tokenized text, and instead every "ʃ" would be interpreted as a standalone character regardless of context.
+The second row of the scheme combines (with the "comb" operation) the characters "t" and "ʃ" together into one dummy character ("①"). The third row replaces ("repl") any remaining "ʃ" characters with "S" characters, and the fourth through sixth rows replace "θ", "ʊ", and "ɪ" with "T", "U", and "I", respectively. Crucially, if the order of the second and third rows of the scheme were reversed, the combined "tʃ" token represented by the dummy character "①" would not be present in the tokenized text, and instead every "ʃ" would be interpreted as a standalone character regardless of context.
 
 This matters especially for ASR and forced alignment, as an ASR system trained with the above tokenization scheme would learn to predict "tʃ" affricate sequences independently from "ʃ" fricative and "t" stop sequences. If the rule order were reversed, the system would never have an independent representation of the affricate "tʃ".
 
-## Operation Explanations
+## Tokenization Operations
 
-### Combine Operation ("comb")
+### Combine ("comb")
 
-The combine ("comb") operation replaces the provided target character(s) with a dummy character pulled from Unicode decimal codes 9312 through 9912. This roughly corresponds with enclosed alphanumeric group, box drawing block, block elements group, geometric shapes group, and miscellaneous symbols group. "comb" starts from the beginning of the range, so the chance of overlap is very slim if you do not have enclosed alphanumeric characters in your text.
+The combine operation combines the provided target character(s) into a single dummy character pulled from Unicode decimal codes 9312 through 9912. This roughly corresponds with enclosed alphanumeric group, box drawing block, block elements group, geometric shapes group, and miscellaneous symbols group. Combine pulls characters from the Unicode range sequentially, starting at character 9312 and working up.
 
-### Replace Operation ("repl")
+### Replace ("repl")
 
-The replace "repl" operation replaces the provided target character(s) with the replacement character(s) specified in the fourth column of the operation's row. If this column is left blank, the provided target character sequence will be deleted during tokenization, and this can be used deliberately to clean unnecessary characters from a text. However, if the operation row has not been labeled "CLEAN", it will reinsert the target character sequence between every character in the text upon reversion of the tokenized text.
+The replace operation replaces the provided target character(s) with the replacement character(s) specified in the fourth column of the operation's row. If this column is left blank, the provided target character sequence will be deleted during tokenization, and this can be used deliberately to clean unnecessary characters from a text. However, if the operation row has not been labeled "CLEAN", it will reinsert the target character sequence between every character in the text upon reversion of the tokenized text.
