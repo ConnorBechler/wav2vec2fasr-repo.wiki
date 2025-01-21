@@ -34,6 +34,8 @@ In the above table, the first row removes all "%" characters from the input by r
 
 The second row combines (with the "comb" operation) the characters "t" and "ʃ" together into one dummy character ("①"). The third row replaces ("repl") any remaining "ʃ" characters with "S" characters. The fourth through sixth rows replace "θ", "ʊ", and "ɪ" with "T", "U", and "I", respectively. Crucially, if the order of the second and third rows of the scheme were reversed, the combined "tʃ" token represented by the dummy character "①" would not be present in the tokenized text, and instead every "ʃ" would be interpreted as a standalone character regardless of context.
 
+This matters especially for ASR and forced alignment, as an ASR system trained with the above tokenization scheme would learn to predict "tʃ" affricate sequences independently from "ʃ" fricative and "t" stop sequences. If the rule order were reversed, the system would never have an independent representation of the affricate "tʃ".
+
 ## Operation Explanations
 
 ### Combine Operation ("comb")
